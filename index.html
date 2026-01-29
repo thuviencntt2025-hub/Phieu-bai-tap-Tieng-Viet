@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Trợ Từ - Lớp 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           CÀI ĐẶT MÀU SẮC VÀ FONT CHỮ
+           ========================================= */
+        :root {
+            --bg-color: #FFF9C4;       /* Vàng nhạt - Nền */
+            --primary-blue: #01579B;   /* Xanh đậm - Tiêu đề */
+            --accent-pink: #C2185B;    /* Hồng đậm - Nút/Điểm nhấn */
+            --white: #FFFFFF;
+            --success: #4CAF50;        /* Màu đúng */
+            --error: #F44336;          /* Màu sai */
+            --text-color: #333;
+            --border-radius: 15px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 3px solid var(--primary-blue);
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--primary-blue);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 28px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: var(--accent-pink);
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        /* STUDENT INFO AREA */
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #E1F5FE;
+            border-radius: 10px;
+        }
+
+        .info-input {
+            padding: 10px 15px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 20px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            outline: none;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        
+        .info-input::placeholder {
+            color: #81D4FA;
+            font-weight: normal;
+        }
+
+        .input-name {
+            flex: 2;
+        }
+        
+        .input-class {
+            flex: 1;
+        }
+
+        /* SECTION STYLES */
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #FAFAFA;
+            border-radius: var(--border-radius);
+            border: 2px solid #E0E0E0;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title span {
+            background: var(--primary-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        /* PHẦN 1: ĐIỀN TỪ (Click & Fill) */
+        .word-bank {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .draggable-word {
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 0 #003c6c;
+            user-select: none;
+        }
+
+        .draggable-word:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #003c6c;
+        }
+
+        .draggable-word.selected {
+            background: var(--accent-pink);
+            box-shadow: 0 4px 0 #880e4f;
+            transform: scale(1.1);
+        }
+
+        .fill-sentence {
+            margin-bottom: 15px;
+            font-size: 18px;
+            background: #FFFDE7;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .fill-slot {
+            display: inline-block;
+            width: 80px;
+            height: 35px;
+            border-bottom: 3px solid var(--text-color);
+            text-align: center;
+            color: var(--accent-pink);
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 5px;
+            background: #f0f0f0;
+            border-radius: 5px 5px 0 0;
+            vertical-align: middle;
+            line-height: 35px;
+        }
+
+        .fill-slot.filled {
+            border-bottom-color: var(--accent-pink);
+            background: #FCE4EC;
+        }
+
+        /* PHẦN 2: NỐI (Matching) */
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-item {
+            background: white;
+            border: 2px solid var(--primary-blue);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .match-item:hover {
+            background: #E1F5FE;
+        }
+
+        .match-item.selected {
+            background: var(--accent-pink);
+            color: white;
+            border-color: var(--accent-pink);
+        }
+
+        .match-item.matched {
+            background: #E8F5E9; /* Xanh nhạt */
+            border-color: var(--success);
+            color: var(--success);
+            cursor: default;
+        }
+
+        /* PHẦN 3 & 4: TRẮC NGHIỆM + ĐÚNG SAI */
+        .question-block {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: #FFF9C4;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: var(--accent-pink);
+        }
+
+        /* PHẦN 5: TÌNH HUỐNG */
+        .situation-box {
+            background: #E3F2FD;
+            padding: 15px;
+            border-radius: 10px;
+            font-style: italic;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        /* Style riêng cho input của phần tình huống (tránh đụng hàng với input tên) */
+        .situation-input-field {
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            width: 150px;
+            text-align: center;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        .situation-input-field:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+        }
+
+        /* FOOTER & BUTTONS */
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-pink);
+            color: white;
+            box-shadow: 0 6px 0 #880e4f;
+        }
+
+        .btn-submit:hover {
+            background-color: #D81B60;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #880e4f;
+        }
+
+        .btn-reset {
+            background-color: #FFF59D; /* Vàng nhạt */
+            color: var(--primary-blue); /* Chữ màu xanh đậm cho dễ đọc */
+            box-shadow: 0 6px 0 #FBC02D; /* Bóng màu vàng đậm hơn */
+        }
+
+        .btn-reset:hover {
+            background-color: #FFF176; /* Sáng hơn khi di chuột */
+        }
+
+        /* KẾT QUẢ */
+        #result-area {
+            margin-top: 30px;
+            text-align: center;
+            display: none; /* Ẩn mặc định */
+            padding: 20px;
+            border-radius: 10px;
+            background: #E8F5E9;
+            border: 2px solid var(--success);
+            animation: popIn 0.5s ease;
+        }
+
+        .score-display {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-pink);
+        }
+
+        .feedback-text {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-top: 10px;
+        }
+
+        .explanation {
+            font-size: 14px;
+            color: var(--error);
+            font-weight: bold;
+            margin-top: 5px;
+            display: none; /* Ẩn lời giải mặc định */
+        }
+
+        /* HIỆU ỨNG ĐÚNG SAI */
+        .correct-border {
+            border: 2px solid var(--success) !important;
+            background-color: #E8F5E9 !important;
+        }
+
+        .wrong-border {
+            border: 2px solid var(--error) !important;
+            background-color: #FFEBEE !important;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive cho Mobile */
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .btn { width: 100%; margin-bottom: 10px; }
+            .controls { flex-direction: column; }
+            .word-bank { gap: 8px; }
+            .draggable-word { padding: 5px 10px; font-size: 14px; }
+            .student-info { flex-direction: column; }
+            .info-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Phiếu Học Tập Tương Tác</h1>
+        <h2>Chủ đề: TRỢ TỪ (Lớp 4) - Dựa trên văn bản "Mắt Sói"</h2>
+
+        <!-- THÊM HỘP THÔNG TIN HỌC SINH -->
+        <div class="student-info">
+            <input type="text" class="info-input input-name" placeholder="Họ và tên học sinh...">
+            <input type="text" class="info-input input-class" placeholder="Lớp...">
+        </div>
+    </header>
+
+    <!-- PHẦN 1 -->
+    <section id="p1">
+        <div class="section-title"><span>Phần 1</span> Điền từ thích hợp</div>
+        <p><i>Hướng dẫn: Bấm vào từ màu xanh, sau đó bấm vào ô trống cần điền.</i></p>
+        
+        <div class="word-bank">
+            <div class="draggable-word" onclick="selectWord(this, 'cả')">cả</div>
+            <div class="draggable-word" onclick="selectWord(this, 'chỉ')">chỉ</div>
+            <div class="draggable-word" onclick="selectWord(this, 'cũng')">cũng</div>
+            <div class="draggable-word" onclick="selectWord(this, 'đã')">đã</div>
+        </div>
+
+        <div class="fill-sentence">
+            1. Nhưng điểm quan trọng nhất chính là con người <span class="fill-slot" onclick="fillSlot(this)" data-answer="cả">...</span> trong thế giới ấy.
+            <div class="explanation">Đáp án: cả</div>
+        </div>
+        <div class="fill-sentence">
+            2. Ngay tới dấu gấp gờ, <span class="fill-slot" onclick="fillSlot(this)" data-answer="cả">...</span> vết hằn La-ca <span class="fill-slot" onclick="fillSlot(this)" data-answer="cũng">...</span> giống như nhau.
+            <div class="explanation">Đáp án: cả ... cũng</div>
+        </div>
+        <div class="fill-sentence">
+            3. Câu hỏi của những người qua đường <span class="fill-slot" onclick="fillSlot(this)" data-answer="đã">...</span> làm tôi bối rối.
+            <div class="explanation">Đáp án: đã</div>
+        </div>
+        <div class="fill-sentence">
+            4. Một chú lạc đà <span class="fill-slot" onclick="fillSlot(this)" data-answer="chỉ">...</span> bước ra như có gì đó rất lạ.
+            <div class="explanation">Đáp án: chỉ</div>
+        </div>
+    </section>
+
+    <!-- PHẦN 2 -->
+    <section id="p2">
+        <div class="section-title"><span>Phần 2</span> Nối trợ từ với tác dụng</div>
+        <p><i>Hướng dẫn: Bấm vào ô bên trái, sau đó bấm vào ô tương ứng bên phải.</i></p>
+        
+        <div class="matching-container">
+            <div class="col" id="col-left">
+                <!-- Data-match dùng để kiểm tra ghép đôi -->
+                <div class="match-item" onclick="selectMatch(this, 'left')" data-match="1">chỉ</div>
+                <div class="match-item" onclick="selectMatch(this, 'left')" data-match="2">cả</div>
+                <div class="match-item" onclick="selectMatch(this, 'left')" data-match="3">cũng</div>
+                <div class="match-item" onclick="selectMatch(this, 'left')" data-match="4">đã</div>
+            </div>
+            <div class="col" id="col-right">
+                <div class="match-item" onclick="selectMatch(this, 'right')" data-match="2">Nhấn mạnh phạm vi, mức độ</div>
+                <div class="match-item" onclick="selectMatch(this, 'right')" data-match="4">Nhấn mạnh thời điểm</div>
+                <div class="match-item" onclick="selectMatch(this, 'right')" data-match="1">Giới hạn, thu hẹp đối tượng</div>
+                <div class="match-item" onclick="selectMatch(this, 'right')" data-match="3">Nhấn mạnh sự tương đồng</div>
+            </div>
+        </div>
+        <div id="p2-feedback" class="explanation" style="margin-top:10px;">Gợi ý: chỉ-giới hạn, cả-phạm vi, cũng-tương đồng, đã-thời điểm</div>
+    </section>
+
+    <!-- PHẦN 3 -->
+    <section id="p3">
+        <div class="section-title"><span>Phần 3</span> Trắc nghiệm</div>
+        
+        <div class="question-block" data-correct="C">
+            <div class="question-text">Câu 1: "Mắt Sói chỉ nhìn thấy một chú lạc đà." Trợ từ trong câu là:</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. Mắt Sói</label>
+                <label><input type="radio" name="q1" value="B"> B. nhìn thấy</label>
+                <label><input type="radio" name="q1" value="C"> C. chỉ</label>
+            </div>
+            <div class="explanation">Đáp án đúng: C. chỉ</div>
+        </div>
+
+        <div class="question-block" data-correct="B">
+            <div class="question-text">Câu 2: Trợ từ "cả" thường có tác dụng gì?</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. Giới hạn sự việc</label>
+                <label><input type="radio" name="q2" value="B"> B. Nhấn mạnh phạm vi, đối tượng</label>
+                <label><input type="radio" name="q2" value="C"> C. Chỉ thời gian</label>
+            </div>
+            <div class="explanation">Đáp án đúng: B. Nhấn mạnh phạm vi, đối tượng</div>
+        </div>
+
+        <div class="question-block" data-correct="A">
+            <div class="question-text">Câu 3: Câu nào dưới đây có sử dụng trợ từ?</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. Mắt Sói đã nhìn thấy chú lạc đà.</label>
+                <label><input type="radio" name="q3" value="B"> B. Mắt Sói là một con sói dũng cảm.</label>
+                <label><input type="radio" name="q3" value="C"> C. Chú lạc đà đi trên sa mạc.</label>
+            </div>
+            <div class="explanation">Đáp án đúng: A. Mắt Sói đã nhìn thấy chú lạc đà ("đã" là trợ từ).</div>
+        </div>
+
+        <div class="question-block" data-correct="B">
+            <div class="question-text">Câu 4: Trợ từ dùng để giới hạn đối tượng là:</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. những</label>
+                <label><input type="radio" name="q4" value="B"> B. chỉ</label>
+                <label><input type="radio" name="q4" value="C"> C. lắm</label>
+            </div>
+            <div class="explanation">Đáp án đúng: B. chỉ</div>
+        </div>
+    </section>
+
+    <!-- PHẦN 4 -->
+    <section id="p4">
+        <div class="section-title"><span>Phần 4</span> Đúng hay Sai?</div>
+        
+        <div class="question-block tf-block" data-correct="true">
+            <div class="question-text">1. Trợ từ là từ dùng để nhấn mạnh ý trong câu.</div>
+            <div class="options">
+                <label><input type="radio" name="tf1" value="true"> ĐÚNG</label>
+                <label><input type="radio" name="tf1" value="false"> SAI</label>
+            </div>
+            <div class="explanation">-> ĐÚNG</div>
+        </div>
+
+        <div class="question-block tf-block" data-correct="true">
+            <div class="question-text">2. "đã" là trợ từ chỉ thời điểm trong quá khứ.</div>
+            <div class="options">
+                <label><input type="radio" name="tf2" value="true"> ĐÚNG</label>
+                <label><input type="radio" name="tf2" value="false"> SAI</label>
+            </div>
+            <div class="explanation">-> ĐÚNG</div>
+        </div>
+
+        <div class="question-block tf-block" data-correct="false">
+            <div class="question-text">3. Mỗi câu chỉ được dùng một trợ từ duy nhất.</div>
+            <div class="options">
+                <label><input type="radio" name="tf3" value="true"> ĐÚNG</label>
+                <label><input type="radio" name="tf3" value="false"> SAI</label>
+            </div>
+            <div class="explanation">-> SAI (Câu có thể dùng nhiều trợ từ, ví dụ: "Cả tôi cũng đi").</div>
+        </div>
+
+        <div class="question-block tf-block" data-correct="true">
+            <div class="question-text">4. Trợ từ thường không làm thay đổi nghĩa cơ bản (sự việc chính) của câu, chỉ thêm sắc thái.</div>
+            <div class="options">
+                <label><input type="radio" name="tf4" value="true"> ĐÚNG</label>
+                <label><input type="radio" name="tf4" value="false"> SAI</label>
+            </div>
+            <div class="explanation">-> ĐÚNG</div>
+        </div>
+    </section>
+
+    <!-- PHẦN 5 -->
+    <section id="p5">
+        <div class="section-title"><span>Phần 5</span> Xử lý tình huống</div>
+        <div class="situation-box">
+            "Hôm qua em gặp một chú chó nhỏ đứng trước cổng trường."
+        </div>
+        <p>Em hãy thêm <b>một trợ từ</b> phù hợp vào câu trên để nhấn mạnh (Ví dụ: <i>chỉ, cũng, ngay, chính...</i>):</p>
+        <p>
+            Hôm qua em <input type="text" id="situation-input" class="situation-input-field" placeholder="nhập từ..."> gặp một chú chó nhỏ đứng trước cổng trường.
+        </p>
+        <div class="explanation" id="p5-expl">Gợi ý: chỉ, cũng, đã, mới, chính...</div>
+    </section>
+
+    <!-- KẾT QUẢ & NÚT BẤM -->
+    <div id="result-area">
+        <div class="score-display">Tổng điểm: <span id="score">0</span>/10</div>
+        <div class="feedback-text" id="feedback"></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-submit" onclick="checkAll()">CHẤM ĐIỂM</button>
+        <button class="btn btn-reset" onclick="resetAll()">LÀM LẠI</button>
+    </div>
+
+</div>
+
+<script>
+    /* =========================================
+       LOGIC PHẦN 1: ĐIỀN TỪ (CLICK TO FILL)
+       ========================================= */
+    let currentSelectedWord = null;
+
+    function selectWord(element, word) {
+        // Xóa class selected ở các từ khác
+        document.querySelectorAll('.draggable-word').forEach(el => el.classList.remove('selected'));
+        
+        // Chọn từ hiện tại
+        element.classList.add('selected');
+        currentSelectedWord = word;
+    }
+
+    function fillSlot(element) {
+        if (currentSelectedWord) {
+            element.textContent = currentSelectedWord;
+            element.classList.add('filled');
+            // Reset selection để học sinh chọn lại nếu muốn (hoặc giữ nguyên để điền tiếp - ở đây chọn giữ nguyên cho nhanh)
+        } else {
+            alert("Em hãy chọn một từ màu xanh ở trên trước nhé!");
+        }
+    }
+
+    /* =========================================
+       LOGIC PHẦN 2: NỐI (MATCHING)
+       ========================================= */
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedPairs = 0;
+
+    function selectMatch(element, side) {
+        // Nếu đã ghép đúng rồi thì không cho chọn lại
+        if(element.classList.contains('matched')) return;
+
+        if (side === 'left') {
+            // Xóa chọn cũ bên trái
+            if (selectedLeft) selectedLeft.classList.remove('selected');
+            selectedLeft = element;
+            selectedLeft.classList.add('selected');
+        } else {
+            // Xóa chọn cũ bên phải
+            if (selectedRight) selectedRight.classList.remove('selected');
+            selectedRight = element;
+            selectedRight.classList.add('selected');
+        }
+
+        checkMatch();
+    }
+
+    function checkMatch() {
+        if (selectedLeft && selectedRight) {
+            const val1 = selectedLeft.getAttribute('data-match');
+            const val2 = selectedRight.getAttribute('data-match');
+
+            if (val1 === val2) {
+                // Đúng -> Tô màu xanh
+                selectedLeft.classList.remove('selected');
+                selectedRight.classList.remove('selected');
+                
+                selectedLeft.classList.add('matched');
+                selectedRight.classList.add('matched');
+
+                // Reset
+                selectedLeft = null;
+                selectedRight = null;
+                matchedPairs++;
+            } else {
+                // Sai -> Nháy đỏ nhẹ rồi reset (hiệu ứng đơn giản: bỏ selected)
+                setTimeout(() => {
+                    alert("Chưa đúng rồi, em thử lại nhé!");
+                    selectedLeft.classList.remove('selected');
+                    selectedRight.classList.remove('selected');
+                    selectedLeft = null;
+                    selectedRight = null;
+                }, 200);
+            }
+        }
+    }
+
+    /* =========================================
+       LOGIC CHẤM ĐIỂM TỔNG
+       ========================================= */
+    function checkAll() {
+        let score = 0;
+        // Tổng điểm: 10
+        // P1: 5 chỗ trống (0.4 điểm/chỗ -> 2 điểm)
+        // P2: 4 cặp (0.5 điểm/cặp -> 2 điểm)
+        // P3: 4 câu (0.5 điểm/câu -> 2 điểm)
+        // P4: 4 câu (0.5 điểm/câu -> 2 điểm)
+        // P5: 1 câu (2 điểm)
+
+        // --- PHẦN 1 ---
+        const slots = document.querySelectorAll('.fill-slot');
+        slots.forEach(slot => {
+            const userAnswer = slot.textContent;
+            const correctAnswer = slot.getAttribute('data-answer');
+            if (userAnswer === correctAnswer) {
+                score += 0.4;
+                slot.classList.add('correct-border');
+            } else {
+                slot.classList.add('wrong-border');
+                // Hiện đáp án đúng
+                slot.parentElement.querySelector('.explanation').style.display = 'block';
+            }
+        });
+
+        // --- PHẦN 2 ---
+        // Phần 2 tự chấm trong quá trình làm (visual), giờ ta cộng điểm dựa trên class 'matched'
+        const matchedItems = document.querySelectorAll('#col-left .matched').length;
+        score += matchedItems * 0.5;
+        if (matchedItems < 4) {
+             document.getElementById('p2-feedback').style.display = 'block';
+        }
+
+        // --- PHẦN 3 ---
+        const p3Blocks = document.querySelectorAll('#p3 .question-block');
+        p3Blocks.forEach(block => {
+            const correctVal = block.getAttribute('data-correct');
+            const checked = block.querySelector('input:checked');
+            if (checked && checked.value === correctVal) {
+                score += 0.5;
+                block.querySelector('.question-text').classList.add('correct-text');
+                checked.parentElement.classList.add('correct-border');
+            } else {
+                block.querySelector('.explanation').style.display = 'block';
+                if(checked) checked.parentElement.classList.add('wrong-border');
+            }
+        });
+
+        // --- PHẦN 4 ---
+        const p4Blocks = document.querySelectorAll('#p4 .question-block');
+        p4Blocks.forEach(block => {
+            const correctVal = block.getAttribute('data-correct');
+            const checked = block.querySelector('input:checked');
+            if (checked && checked.value === correctVal) {
+                score += 0.5;
+                checked.parentElement.classList.add('correct-border');
+            } else {
+                block.querySelector('.explanation').style.display = 'block';
+                if(checked) checked.parentElement.classList.add('wrong-border');
+            }
+        });
+
+        // --- PHẦN 5 ---
+        const input5 = document.getElementById('situation-input');
+        const val5 = input5.value.trim().toLowerCase();
+        // Chấp nhận các đáp án: chỉ, cũng, đã, mới, chính, cả...
+        const acceptable = ['chỉ', 'cũng', 'đã', 'mới', 'chính', 'ngay', 'vẫn'];
+        if (acceptable.includes(val5)) {
+            score += 2;
+            input5.classList.add('correct-border');
+        } else {
+            input5.classList.add('wrong-border');
+            document.getElementById('p5-expl').style.display = 'block';
+        }
+
+        // --- HIỂN THỊ KẾT QUẢ ---
+        score = Math.round(score * 10) / 10; // Làm tròn
+        if (score > 10) score = 10;
+
+        const resultArea = document.getElementById('result-area');
+        const scoreEl = document.getElementById('score');
+        const feedbackEl = document.getElementById('feedback');
+
+        resultArea.style.display = 'block';
+        scoreEl.textContent = score;
+
+        if (score >= 9) {
+            feedbackEl.textContent = "Xuất sắc! Em là chuyên gia Tiếng Việt!";
+            feedbackEl.style.color = "var(--accent-pink)";
+        } else if (score >= 7) {
+            feedbackEl.textContent = "Tốt! Em nắm bài rất vững.";
+            feedbackEl.style.color = "var(--success)";
+        } else if (score >= 5) {
+            feedbackEl.textContent = "Khá! Em cần luyện tập thêm một chút.";
+            feedbackEl.style.color = "orange";
+        } else {
+            feedbackEl.textContent = "Cố lên! Em hãy xem lại đáp án và làm lại nhé.";
+            feedbackEl.style.color = "red";
+        }
+        
+        // Cuộn xuống kết quả
+        resultArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================
+       RESET
+       ========================================= */
+    function resetAll() {
+        if(confirm("Em có chắc muốn xóa hết và làm lại từ đầu không?")) {
+            // P1
+            document.querySelectorAll('.fill-slot').forEach(el => {
+                el.textContent = '...';
+                el.classList.remove('filled', 'correct-border', 'wrong-border');
+            });
+            document.querySelectorAll('.draggable-word').forEach(el => el.classList.remove('selected'));
+            currentSelectedWord = null;
+
+            // P2
+            document.querySelectorAll('.match-item').forEach(el => {
+                el.classList.remove('selected', 'matched');
+            });
+            selectedLeft = null;
+            selectedRight = null;
+            matchedPairs = 0;
+
+            // P3, P4
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('.question-block .options label').forEach(el => el.classList.remove('correct-border', 'wrong-border'));
+
+            // P5
+            document.getElementById('situation-input').value = "";
+            document.getElementById('situation-input').classList.remove('correct-border', 'wrong-border');
+
+            // Student Info (Giữ lại tên và lớp, chỉ xoá bài làm)
+            // Nếu muốn xoá cả tên thì thêm dòng dưới:
+            // document.querySelectorAll('.info-input').forEach(el => el.value = '');
+
+            // General
+            document.querySelectorAll('.explanation').forEach(el => el.style.display = 'none');
+            document.getElementById('result-area').style.display = 'none';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+</script>
+
+</body>
+</html>
